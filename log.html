@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pour log — Shop Pass</title>
+<meta name="claude:search" content="A resin and epoxy pour log for makers. Sign in with an email link, and with a $5 a month Shop Pass save each pour with its resin, ratio, amount, room temperature and outcome, see a countdown to the next layer, and get cost per piece. Teal and amber design matching the free calculators.">
+<meta name="description" content="Log every epoxy pour: resin, ratio, room temperature, outcome, next-layer timer and cost per piece. Part of the $5/month Shop Pass.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--amber);color:var(--amber-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.panel{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;max-width:640px}
+.perks{list-style:none;padding:0;margin:12px 0 18px}.perks li{padding:6px 0 6px 28px;position:relative}.perks li::before{content:"✓";position:absolute;left:4px;color:#2fa59a;font-weight:800}
+.msg{font-size:14px;margin-top:10px;min-height:20px}
+.pours{display:grid;gap:12px;max-width:900px}
+.pour{background:var(--card);border-radius:14px;padding:16px;display:grid;gap:6px}
+.pour h3{margin:0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.tag{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}.t-great{background:#d7f2ec;color:#0b5a4f}.t-ok{background:#fdf0d6;color:#6b4300}.t-problem{background:#fbe1dc;color:#7a2414}
+.timer{font-weight:700;color:var(--ink)}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:80px}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.del{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;min-height:32px;justify-self:start}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html">Pour<b>Math</b></a><a class="l" href="index.html">Resin calculator</a><a class="l" href="mix-ratio.html">Mix ratio</a><a class="l" href="deep-pour.html">Deep pour planner</a><a class="l" href="log.html">Pour log</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Your pour log</h1>
+<p class="lede" id="lede">Every pour, what you used and how it turned out, in one place. The calculators stay free forever.</p>
+
+<div class="panel" id="v-signin" hidden>
+<h2 style="font-size:24px">Sign in</h2>
+<p>We'll email you a sign-in link. No password to remember.</p>
+<form id="f-signin" novalidate>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" inputmode="email" required>
+<div class="bar2"><button class="btn" type="submit">Email me a link</button></div>
+<div class="msg" id="m-signin" role="status"></div>
+</form>
+</div>
+
+<div class="panel" id="v-pass" hidden>
+<h2 style="font-size:24px">Shop Pass</h2>
+<div class="big" id="price">$5 <small>/ month</small></div>
+<ul class="perks">
+<li>Unlimited pour log: resin, ratio, amount, temperature, outcome, notes</li>
+<li>Next-layer countdown for deep pours</li>
+<li>Cost per piece for the things you sell</li>
+<li>Cancel anytime in two taps</li>
+</ul>
+<button class="btn" id="b-buy" type="button">Get Shop Pass</button>
+<div class="msg" id="m-pass" role="status"></div>
+</div>
+
+<div class="panel" id="v-new" hidden>
+<h2 style="font-size:24px">Log a pour</h2>
+<form id="f-pour" novalidate>
+<div class="row"><div style="grid-column:1/-1"><label for="p-title">What is it?</label><input id="p-title" maxlength="120" placeholder="Walnut river table, coaster set…" required></div></div>
+<div class="row">
+<div><label for="p-resin">Resin</label><input id="p-resin" maxlength="120" placeholder="Brand and product"></div>
+<div><label for="p-ratio">Ratio</label><input id="p-ratio" maxlength="20" placeholder="1:1"></div>
+</div>
+<div class="row">
+<div><label for="p-ml">Amount (ml)</label><input id="p-ml" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="p-depth">Depth</label><input id="p-depth" maxlength="40" placeholder='1/8"'></div>
+</div>
+<div class="row">
+<div><label for="p-temp">Room temp (°F)</label><input id="p-temp" type="number" inputmode="decimal" step="any"></div>
+<div><label for="p-hum">Humidity (%)</label><input id="p-hum" type="number" inputmode="decimal" min="0" max="100" step="any"></div>
+</div>
+<div class="row">
+<div><label for="p-cost">Material cost ($)</label><input id="p-cost" type="number" inputmode="decimal" min="0" step="any"></div>
+<div><label for="p-pieces">Pieces from this pour</label><input id="p-pieces" type="number" inputmode="numeric" min="1" step="1"></div>
+<div><label for="p-next">Next layer in (hours)</label><input id="p-next" type="number" inputmode="decimal" min="0" step="any" placeholder="Leave blank if done"></div>
+</div>
+<label>How did it turn out?</label>
+<div class="seg" id="p-out" role="group" aria-label="Outcome">
+<button type="button" data-v="great" aria-pressed="false">Great</button>
+<button type="button" data-v="ok" aria-pressed="false">OK</button>
+<button type="button" data-v="problem" aria-pressed="false">Problem</button>
+</div>
+<label for="p-notes">Notes</label>
+<textarea id="p-notes" maxlength="4000" placeholder="Bubbles near the edge, used heat gun at 10 min…"></textarea>
+<div class="bar2"><button class="btn" type="submit">Save pour</button></div>
+<div class="msg" id="m-pour" role="status"></div>
+</form>
+</div>
+</div></header>
+
+<section id="s-list" hidden><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+<h2 style="margin:0">Past pours</h2>
+<div class="bar2" style="margin:0"><button class="btn ghost" id="b-billing" type="button" hidden>Manage billing</button><button class="btn ghost" id="b-out" type="button">Sign out</button></div>
+</div>
+<div class="pours" id="list"></div>
+<p class="note" id="empty" hidden>No pours yet. Your first one shows up here.</p>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="yr"></span> PourMath. Free tools for resin and epoxy makers.</p><p><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></p></div></footer>
+
+<script src="assets/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const sb = window.supabase.createClient(SITE.supabaseUrl, SITE.supabaseKey);
+  const show = (id, on) => { $(id).hidden = !on; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let outcome = "", hasPass = false, pours = [];
+
+  for (const b of $("p-out").querySelectorAll("button")) b.addEventListener("click", () => {
+    outcome = outcome === b.dataset.v ? "" : b.dataset.v;
+    for (const x of $("p-out").querySelectorAll("button")) x.setAttribute("aria-pressed", x.dataset.v === outcome);
+  });
+
+  async function callFn(name) {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(SITE.supabaseUrl + "/functions/v1/" + name, {
+      method: "POST",
+      headers: { Authorization: "Bearer " + session.access_token, apikey: SITE.supabaseKey, "Content-Type": "application/json" },
+      body: "{}"
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) throw new Error(d.error || "Something went wrong. Try again in a minute.");
+    location.href = d.url;
+  }
+
+  // Prefill from the calculator's "Save this pour" button.
+  function prefill() {
+    try {
+      const p = JSON.parse(localStorage.getItem("pendingPour") || "null");
+      if (!p) return;
+      if (p.title) $("p-title").value = p.title;
+      if (p.ml) $("p-ml").value = p.ml;
+      if (p.ratio) $("p-ratio").value = p.ratio;
+      if (p.depth) $("p-depth").value = p.depth;
+      localStorage.removeItem("pendingPour");
+    } catch (e) {}
+  }
+
+  function fmtLeft(t) {
+    const ms = new Date(t) - Date.now();
+    if (ms <= 0) return "Ready for next layer";
+    const h = Math.floor(ms / 3.6e6), m = Math.floor(ms % 3.6e6 / 6e4);
+    return "Next layer in " + (h ? h + "h " : "") + m + "m";
+  }
+
+  function render() {
+    $("list").innerHTML = pours.map(p => {
+      const per = p.cost != null && p.pieces ? "$" + (p.cost / p.pieces).toFixed(2) + " per piece" : "";
+      return `<article class="pour">
+        <h3><span>${esc(p.title)}</span>${p.outcome ? `<span class="tag t-${esc(p.outcome)}">${esc(p.outcome === "ok" ? "OK" : p.outcome[0].toUpperCase() + p.outcome.slice(1))}</span>` : ""}</h3>
+        <div class="meta"><span>${esc(new Date(p.poured_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}</span>
+        ${p.resin ? `<span>${esc(p.resin)}</span>` : ""}${p.ratio ? `<span>${esc(p.ratio)}</span>` : ""}
+        ${p.volume_ml != null ? `<span>${esc(Math.round(p.volume_ml))} ml</span>` : ""}${p.depth ? `<span>${esc(p.depth)} deep</span>` : ""}
+        ${p.room_temp_f != null ? `<span>${esc(p.room_temp_f)}°F</span>` : ""}${p.humidity_pct != null ? `<span>${esc(p.humidity_pct)}% RH</span>` : ""}
+        ${per ? `<span>${esc(per)}</span>` : ""}</div>
+        ${p.next_layer_at ? `<div class="timer" data-t="${esc(p.next_layer_at)}">${esc(fmtLeft(p.next_layer_at))}</div>` : ""}
+        ${p.notes ? `<p style="margin:0">${esc(p.notes)}</p>` : ""}
+        ${hasPass ? `<button class="del" type="button" data-id="${esc(p.id)}">Delete</button>` : ""}
+      </article>`;
+    }).join("");
+    show("empty", !pours.length);
+  }
+  setInterval(() => { for (const t of document.querySelectorAll(".timer[data-t]")) t.textContent = fmtLeft(t.dataset.t); }, 30000);
+
+  $("list").addEventListener("click", async e => {
+    const b = e.target.closest(".del"); if (!b) return;
+    b.textContent = "Tap again to delete";
+    if (!b.dataset.armed) { b.dataset.armed = 1; return; }
+    const { error } = await sb.from("pours").delete().eq("id", b.dataset.id);
+    if (!error) { pours = pours.filter(p => p.id !== b.dataset.id); render(); }
+  });
+
+  async function load() {
+    const { data: { session } } = await sb.auth.getSession();
+    show("v-signin", !session); show("s-list", !!session);
+    if (!session) { show("v-pass", false); show("v-new", false); return; }
+    const [{ data: prof }, { data: list }] = await Promise.all([
+      sb.from("profiles").select("sub_status,current_period_end,stripe_customer_id").single(),
+      sb.from("pours").select("*").order("poured_at", { ascending: false }).limit(200)
+    ]);
+    hasPass = !!prof && ["active", "trialing"].includes(prof.sub_status) && (!prof.current_period_end || new Date(prof.current_period_end) > new Date());
+    show("v-pass", !hasPass); show("v-new", hasPass); show("b-billing", !!prof?.stripe_customer_id);
+    if (new URLSearchParams(location.search).has("paid") && !hasPass) $("m-pass").textContent = "Payment received. Your pass turns on within a minute; refresh if it doesn't.";
+    pours = list || []; render();
+    if (hasPass) prefill();
+  }
+
+  $("f-signin").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("email").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("m-signin").textContent = "Enter a valid email first."; return; }
+    $("m-signin").textContent = "Sending…";
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    $("m-signin").textContent = error ? error.message : "Check your email for the sign-in link.";
+  });
+  $("email").addEventListener("input", () => { $("m-signin").textContent = ""; });
+
+  $("b-buy").addEventListener("click", async () => {
+    $("m-pass").textContent = "Opening checkout…";
+    try { await callFn("create-checkout"); } catch (e) { $("m-pass").textContent = e.message; }
+  });
+  $("b-billing").addEventListener("click", async () => {
+    try { await callFn("billing-portal"); } catch (e) { $("b-billing").textContent = e.message; }
+  });
+  $("b-out").addEventListener("click", async () => { await sb.auth.signOut(); load(); });
+
+  $("f-pour").addEventListener("submit", async e => {
+    e.preventDefault();
+    const title = $("p-title").value.trim();
+    if (!title) { $("m-pour").textContent = "Give the pour a name first."; $("p-title").focus(); return; }
+    const num = id => $(id).value === "" ? null : Number($(id).value);
+    const hrs = num("p-next");
+    const row = {
+      title, resin: $("p-resin").value.trim() || null, ratio: $("p-ratio").value.trim() || null,
+      volume_ml: num("p-ml"), depth: $("p-depth").value.trim() || null, room_temp_f: num("p-temp"),
+      humidity_pct: num("p-hum"), cost: num("p-cost"), pieces: num("p-pieces"),
+      next_layer_at: hrs ? new Date(Date.now() + hrs * 3.6e6).toISOString() : null,
+      outcome: outcome || null, notes: $("p-notes").value.trim() || null
+    };
+    $("m-pour").textContent = "Saving…";
+    const { data, error } = await sb.from("pours").insert(row).select().single();
+    if (error) { $("m-pour").textContent = "Couldn't save: " + error.message; return; }
+    pours.unshift(data); render();
+    $("f-pour").reset(); outcome = "";
+    for (const x of $("p-out").querySelectorAll("button")) x.setAttribute("aria-pressed", false);
+    $("m-pour").textContent = "Saved.";
+  });
+  $("p-title").addEventListener("input", () => { $("m-pour").textContent = ""; });
+
+  sb.auth.onAuthStateChange(() => load());
+  load();
+}
+</script>
+<script type="module" src="assets/hot.js"></script>
+</body>
+</html>

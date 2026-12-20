@@ -2,7 +2,12 @@
 const SITE = {
   name: "PourMath",
   // Paste your Amazon Associates tag here once approved, e.g. "pourmath-20". Empty = plain links.
-  amazonTag: ""
+  amazonTag: "",
+  // Supabase project "resin-tools". The publishable key is safe to ship in a web page;
+  // the database rules decide what each signed-in person can read or write.
+  supabaseUrl: "https://fcfaizkzgqhlxxcklges.supabase.co",
+  supabaseKey: "sb_publishable_1Ckwim0VeiS9RJDTcVffLQ_-Yuf3a97",
+  passPrice: "$5/month"
 };
 
 {
