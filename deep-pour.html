@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep pour epoxy layer planner — how many layers and days</title>
+<meta name="claude:search" content="A deep pour epoxy planner. Enter the total depth of a casting or river table pour, your resin's maximum depth per pour and the wait time between layers, and it shows how many layers you need, how thick each one is and how many days the job takes, as a step-by-step timeline. Deep teal and amber design.">
+<meta name="description" content="Plan a deep pour epoxy job. Enter total depth, your resin's max pour depth and recoat time to get the number of layers, layer thickness and total days.">
+<link rel="canonical" href="https://pourmath.com/deep-pour">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>.steps{list-style:none;padding:0;margin:14px 0 0}.steps li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.steps li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--amber-ink);display:grid;place-items:center;font-size:14px}.stack3{display:flex;flex-direction:column-reverse;gap:3px;margin-top:12px}.stack3 i{display:block;background:var(--amber);border-radius:4px;opacity:.9}</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html">Pour<b>Math</b></a><a class="l" href="index.html">Resin calculator</a><a class="l" href="mix-ratio.html">Mix ratio</a><a class="l" href="deep-pour.html">Deep pour planner</a><a class="l" href="about.html">About</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Deep pour layer planner</h1>
+<p class="lede">Deep pour resin can only go so thick at once before it gets too hot. Enter your job and get a layer-by-layer schedule.</p>
+<div class="tool" id="calc">
+<div>
+<label>Units</label>
+<div class="seg" id="unit" role="group" aria-label="Units">
+<button type="button" data-v="in" aria-pressed="true">Inches</button>
+<button type="button" data-v="cm" aria-pressed="false">Centimeters</button>
+</div>
+<div class="row">
+<div><label for="tot">Total depth</label><input id="tot" type="number" inputmode="decimal" min="0" step="any" value="3"></div>
+<div><label for="max">Max depth per pour (from label)</label><input id="max" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+</div>
+<div class="row">
+<div><label for="wait">Hours between layers (from label)</label><input id="wait" type="number" inputmode="decimal" min="0" step="any" value="24"></div>
+<div><label for="cure">Full cure after last layer (hours)</label><input id="cure" type="number" inputmode="decimal" min="0" step="any" value="72"></div>
+</div>
+<p class="note">Max pour depth and recoat time change from brand to brand, and with room temperature. Always use the numbers on your product's sheet.</p>
+</div>
+<div class="out" aria-live="polite">
+<div class="note">You need</div>
+<div class="big" id="lay">–</div>
+<div class="note" id="each"></div>
+<div class="stack3" id="viz" aria-hidden="true"></div>
+<ol class="steps" id="steps"></ol>
+</div>
+</div>
+</div></header>
+
+<section><div class="wrap prose">
+<h2>Why deep pours go in layers</h2>
+<p>Epoxy gives off heat as it cures. The thicker the pour, the more heat stays trapped, and too much heat can cause cracks, bubbles, yellowing or a pour that sets before it levels. Deep pour formulas cure slowly so they can go thicker, but every product still has a maximum.</p>
+<p>This planner splits your total depth into equal layers no thicker than your product's limit, then lays out the wait times so you know how many days to block off.</p>
+<h2>Common questions</h2>
+<details><summary>Can I pour the next layer early?</summary><p>Follow the recoat window on your product's sheet. Too early and the heat stacks up. Too late and some products need sanding first so the next layer bonds.</p></details>
+<details><summary>Does room temperature matter?</summary><p>A lot. Warm rooms speed up curing and raise the heat. Cold rooms slow it down and can cause cloudiness. Most products want roughly room temperature; check the sheet.</p></details>
+<details><summary>How much resin is each layer?</summary><p>Use the <a href="index.html">resin calculator</a> with one layer's depth to get the amount per pour.</p></details>
+<div class="gear" style="margin-top:18px"><a data-amz="deep pour epoxy resin river table">Deep pour casting resin <span>Amazon</span></a><a data-amz="infrared thermometer">Infrared thermometer to watch pour heat <span>Amazon</span></a></div>
+<p class="note">As an Amazon Associate this site may earn from qualifying purchases. <a href="disclosure.html">Disclosure</a></p>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="yr"></span> PourMath. Free tools for resin and epoxy makers.</p><p><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></p></div></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let unit = "in";
+  for (const b of $("unit").querySelectorAll("button")) b.addEventListener("click", () => {
+    unit = b.dataset.v;
+    for (const x of $("unit").querySelectorAll("button")) x.setAttribute("aria-pressed", x === b);
+    calc();
+  });
+  const hrs = h => h >= 48 ? (h / 24).toLocaleString(undefined, { maximumFractionDigits: 1 }) + " days" : Math.round(h) + " hours";
+  function calc() {
+    const T = +$("tot").value || 0, M = +$("max").value || 0, W = +$("wait").value || 0, C = +$("cure").value || 0;
+    if (T <= 0 || M <= 0) { $("lay").textContent = "–"; $("each").textContent = ""; $("steps").innerHTML = ""; $("viz").innerHTML = ""; return; }
+    const n = Math.ceil(T / M - 1e-9), each = T / n, u = unit === "in" ? '"' : " cm";
+    $("lay").innerHTML = n + " <small>" + (n === 1 ? "layer" : "layers") + "</small>";
+    $("each").textContent = "Each about " + each.toLocaleString(undefined, { maximumFractionDigits: 2 }) + u + " thick · about " + hrs((n - 1) * W + C) + " start to full cure";
+    $("viz").innerHTML = Array.from({ length: Math.min(n, 12) }, () => `<i style="height:${Math.max(8, 90 / Math.min(n, 12))}px"></i>`).join("");
+    const rows = [];
+    for (let i = 0; i < n && i < 12; i++) rows.push(`<li><b>${i + 1}</b><span>${i === 0 ? "Start" : "+" + hrs(i * W)}: pour layer ${i + 1}</span></li>`);
+    if (n > 12) rows.push(`<li><b>…</b><span>${n - 12} more layers on the same schedule</span></li>`);
+    rows.push(`<li><b>✓</b><span>+${hrs((n - 1) * W + C)}: fully cured, ready to sand and finish</span></li>`);
+    $("steps").innerHTML = rows.join("");
+  }
+  for (const el of document.querySelectorAll("#calc input")) el.addEventListener("input", calc);
+  calc();
+}
+</script>
+<script type="module" src="assets/hot.js"></script>
+</body>
+</html>

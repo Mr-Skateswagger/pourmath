@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epoxy mix ratio calculator — by weight or volume</title>
+<meta name="claude:search" content="An epoxy mix ratio calculator. Enter how much resin you want and the A:B ratio from the label, by weight or by volume, and it shows exactly how much part A and part B to measure in grams, ounces or milliliters. Deep teal and amber design.">
+<meta name="description" content="Epoxy mix ratio calculator. Enter your batch size and A:B ratio by weight or volume and get exact amounts of part A and part B in grams, ounces or ml.">
+<link rel="canonical" href="https://pourmath.com/mix-ratio">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html">Pour<b>Math</b></a><a class="l" href="index.html">Resin calculator</a><a class="l" href="mix-ratio.html">Mix ratio</a><a class="l" href="deep-pour.html">Deep pour planner</a><a class="l" href="about.html">About</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Epoxy mix ratio calculator</h1>
+<p class="lede">Type the batch size you want and the ratio from your resin's label. You get the exact amount of each part to measure.</p>
+<div class="tool" id="calc">
+<div>
+<label>Ratio is measured by</label>
+<div class="seg" id="mode" role="group" aria-label="Ratio measured by">
+<button type="button" data-v="w" aria-pressed="true">Weight</button>
+<button type="button" data-v="v" aria-pressed="false">Volume</button>
+</div>
+<div class="row">
+<div><label for="ra">Part A</label><input id="ra" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+<div><label for="rb">Part B</label><input id="rb" type="number" inputmode="decimal" min="0" step="any" value="45"></div>
+</div>
+<div class="row">
+<div><label for="amt">Total batch</label><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
+<div><label for="u">Unit</label><select id="u"></select></div>
+</div>
+<div class="seg" aria-label="Common ratios" role="group" id="pre">
+<button type="button" data-r="1:1" aria-pressed="false">1:1</button>
+<button type="button" data-r="2:1" aria-pressed="false">2:1</button>
+<button type="button" data-r="100:45" aria-pressed="true">100:45</button>
+<button type="button" data-r="100:50" aria-pressed="false">100:50</button>
+</div>
+<p class="note">Weight ratios need a scale. Measuring a weight ratio with cups gives the wrong mix, and the resin may never fully cure.</p>
+</div>
+<div class="out" aria-live="polite">
+<div class="note">Measure out</div>
+<div class="split" style="margin-top:6px"><div><span>Part A (resin)</span><b id="pa">–</b></div><div><span>Part B (hardener)</span><b id="pb">–</b></div></div>
+<div class="bar" aria-hidden="true"><i id="ba" style="width:50%"></i><i id="bb" style="width:50%"></i></div>
+<p class="note" id="pct" style="margin-top:12px"></p>
+</div>
+</div>
+</div></header>
+
+<section><div class="wrap prose">
+<h2>Weight vs volume ratios</h2>
+<p>Resin and hardener usually weigh different amounts per cup, so the same product can have one ratio by weight and another by volume. A label that says 100:45 almost always means by weight: 100 grams of part A to 45 grams of part B. A label that says 1:1 or 2:1 is usually by volume.</p>
+<p>Use whichever one your label gives, measured the way it says. If the label lists both, pick one and stick to it for the whole batch.</p>
+<h2>Common questions</h2>
+<details><summary>What happens if the ratio is off?</summary><p>Too much of either part leaves unreacted material. You get soft spots, a sticky surface or a cloudy finish that won't fully harden.</p></details>
+<details><summary>Can I add a little extra hardener so it cures faster?</summary><p>No. Extra hardener doesn't speed up the cure; it throws off the chemistry. Speed comes from the product you pick and the room temperature.</p></details>
+<details><summary>How do I measure small batches accurately?</summary><p>Use a scale that reads to 0.1 g, and tare it between parts. Small errors matter more in small batches.</p></details>
+<div class="gear" style="margin-top:18px"><a data-amz="digital scale 0.1g">0.1 g digital scale <span>Amazon</span></a><a data-amz="silicone mixing cups epoxy">Reusable silicone mixing cups <span>Amazon</span></a></div>
+<p class="note">As an Amazon Associate this site may earn from qualifying purchases. <a href="disclosure.html">Disclosure</a></p>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="yr"></span> PourMath. Free tools for resin and epoxy makers.</p><p><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></p></div></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let mode = "w";
+  const units = { w: [["g", "grams"], ["oz", "ounces (weight)"], ["kg", "kilograms"]], v: [["ml", "milliliters"], ["floz", "US fl oz"], ["l", "liters"]] };
+  const fillUnits = () => { $("u").innerHTML = units[mode].map(([k, n]) => `<option value="${k}">${n}</option>`).join(""); };
+  const lab = { g: "g", oz: "oz", kg: "kg", ml: "ml", floz: "fl oz", l: "L" };
+  for (const b of $("mode").querySelectorAll("button")) b.addEventListener("click", () => {
+    mode = b.dataset.v;
+    for (const x of $("mode").querySelectorAll("button")) x.setAttribute("aria-pressed", x === b);
+    fillUnits(); calc();
+  });
+  for (const b of $("pre").querySelectorAll("button")) b.addEventListener("click", () => {
+    const [a, c] = b.dataset.r.split(":");
+    $("ra").value = a; $("rb").value = c;
+    for (const x of $("pre").querySelectorAll("button")) x.setAttribute("aria-pressed", x === b);
+    calc();
+  });
+  function calc() {
+    const a = +$("ra").value || 0, b = +$("rb").value || 0, t = +$("amt").value || 0, u = $("u").value;
+    if (a <= 0 || b <= 0) { $("pa").textContent = $("pb").textContent = "–"; return; }
+    const fa = a / (a + b), fb = b / (a + b), d = t * fa < 10 ? 2 : 1;
+    $("pa").textContent = (t * fa).toLocaleString(undefined, { maximumFractionDigits: d }) + " " + lab[u];
+    $("pb").textContent = (t * fb).toLocaleString(undefined, { maximumFractionDigits: d }) + " " + lab[u];
+    $("ba").style.width = fa * 100 + "%"; $("bb").style.width = fb * 100 + "%";
+    $("pct").textContent = `That's ${(fa * 100).toFixed(1)}% part A and ${(fb * 100).toFixed(1)}% part B ${mode === "w" ? "by weight" : "by volume"}.`;
+  }
+  for (const el of document.querySelectorAll("#calc input, #calc select")) el.addEventListener("input", calc);
+  fillUnits(); calc();
+}
+</script>
+<script type="module" src="assets/hot.js"></script>
+</body>
+</html>

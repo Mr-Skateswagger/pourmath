@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epoxy resin calculator — how much resin do I need?</title>
+<meta name="claude:search" content="A free epoxy resin calculator site. Enter the length, width and depth of a table top, river table, mold or coaster and it shows how much resin to mix, split into part A and part B. Deep teal and amber design with links to more resin tools such as mix ratio and deep pour layer planners.">
+<meta name="description" content="Free epoxy resin calculator. Enter your pour size and get total resin plus the part A and part B amounts, with a waste allowance. Works for table tops, river tables, molds and coasters.">
+<link rel="canonical" href="https://pourmath.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Epoxy resin calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="index.html">Pour<b>Math</b></a><a class="l" href="index.html">Resin calculator</a><a class="l" href="mix-ratio.html">Mix ratio</a><a class="l" href="deep-pour.html">Deep pour planner</a><a class="l" href="about.html">About</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>How much epoxy do I need?</h1>
+<p class="lede">Enter the size of your pour. You get the total to mix, already split into part A and part B, with a little extra so you don't run short halfway through.</p>
+
+<div class="tool" id="calc">
+<div>
+<label>Shape</label>
+<div class="seg" id="shape" role="group" aria-label="Shape">
+<button type="button" data-v="rect" aria-pressed="true">Rectangle</button>
+<button type="button" data-v="round" aria-pressed="false">Round</button>
+<button type="button" data-v="river" aria-pressed="false">River table</button>
+</div>
+<label>Units</label>
+<div class="seg" id="unit" role="group" aria-label="Units">
+<button type="button" data-v="in" aria-pressed="true">Inches</button>
+<button type="button" data-v="cm" aria-pressed="false">Centimeters</button>
+</div>
+<div class="row">
+<div id="fL"><label for="len" id="lenL">Length</label><input id="len" type="number" inputmode="decimal" min="0" step="any" value="48"></div>
+<div id="fW"><label for="wid" id="widL">Width</label><input id="wid" type="number" inputmode="decimal" min="0" step="any" value="24"></div>
+<div><label for="dep">Depth</label><input id="dep" type="number" inputmode="decimal" min="0" step="any" value="0.125"></div>
+</div>
+<div class="row">
+<div><label for="ratio">Mix ratio (A:B by volume)</label>
+<select id="ratio"><option value="1:1">1:1</option><option value="2:1">2:1</option><option value="3:1">3:1</option><option value="custom">Custom</option></select></div>
+<div id="fC" hidden><label for="cA">Custom A:B</label><input id="cA" type="text" value="100:45" placeholder="e.g. 100:45"></div>
+<div><label for="waste">Extra for waste (%)</label><input id="waste" type="number" inputmode="decimal" min="0" max="50" step="1" value="10"></div>
+</div>
+<p class="note">Check your resin's label for its ratio and whether it's by volume or weight. Weight ratios go in the <a href="mix-ratio.html">mix ratio tool</a>.</p>
+</div>
+<div class="out" aria-live="polite">
+<div class="note">Total to mix</div>
+<div class="big" id="tot">–</div>
+<div class="note" id="alt"></div>
+<div class="split"><div><span>Part A (resin)</span><b id="pa">–</b></div><div><span>Part B (hardener)</span><b id="pb">–</b></div></div>
+<div class="bar" aria-hidden="true"><i id="ba" style="width:50%"></i><i id="bb" style="width:50%"></i></div>
+<p class="note" id="kit" style="margin-top:12px"></p>
+</div>
+</div>
+</div></header>
+
+<section><div class="wrap cols">
+<div class="card"><h3>Plan a deep pour</h3><p>Casting resin can only go so thick per layer before it overheats. Work out how many layers and how many days it takes.</p><a class="go" href="deep-pour.html">Deep pour planner</a></div>
+<div class="card"><h3>Mix by weight</h3><p>Got a ratio like 100:45? That's usually by weight. Get exact grams of each part for any batch size.</p><a class="go" href="mix-ratio.html">Mix ratio calculator</a></div>
+<div class="card"><h3>Gear that saves pours</h3>
+<div class="gear">
+<a data-amz="graduated epoxy mixing cups">Graduated mixing cups <span>Amazon</span></a>
+<a data-amz="digital scale 0.1g kitchen">0.1 g digital scale <span>Amazon</span></a>
+<a data-amz="heat gun epoxy bubbles">Heat gun for bubbles <span>Amazon</span></a>
+</div>
+<p class="note">As an Amazon Associate this site may earn from qualifying purchases. <a href="disclosure.html">Disclosure</a></p></div>
+</div></section>
+
+<section><div class="wrap prose">
+<h2>How this resin calculator works</h2>
+<p>Resin volume is just the space you're filling: length × width × depth for a rectangle, or π × radius² × depth for a round piece. For a river table, use the length of the river and its average width, since live edges wander.</p>
+<p>The calculator turns that space into fluid ounces and milliliters, adds your waste allowance, then splits it by your mix ratio. A 10% allowance covers what sticks to cups, sticks and the sides of the mold. Bump it to 15–20% for small batches, where the leftover in the cup is a bigger share.</p>
+<h2>Common questions</h2>
+<details><summary>How thick should a flood coat be?</summary><p>Most table top resins are made to self-level at about 1/8 inch (3 mm) per coat. Check your product's label; going thicker than it says can cause heat, yellowing or cracks.</p></details>
+<details><summary>Should I mix it all in one batch?</summary><p>Only if you can pour it before it starts to set. Big batches heat up and cure faster in the cup. For large pours, mix in two or three batches back to back.</p></details>
+<details><summary>Does the wood soak up resin?</summary><p>Yes. Raw or porous wood can drink a noticeable amount. Seal coat it first with a thin layer, or add more to your waste allowance.</p></details>
+<details><summary>Why is my ratio by weight on the label?</summary><p>Part A and part B often have different densities, so a weight ratio and a volume ratio aren't the same numbers. Use the <a href="mix-ratio.html">mix ratio calculator</a> for weight ratios.</p></details>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="yr"></span> PourMath. Free tools for resin and epoxy makers.</p><p><a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy</a></p></div></footer>
+
+<script src="assets/site.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const st = { shape: "rect", unit: "in" };
+  const segs = ["shape", "unit"];
+  for (const s of segs) {
+    for (const b of $(s).querySelectorAll("button")) {
+      b.addEventListener("click", () => {
+        st[s] = b.dataset.v;
+        for (const x of $(s).querySelectorAll("button")) x.setAttribute("aria-pressed", x === b);
+        calc();
+      });
+    }
+  }
+  const ratio = () => {
+    const v = $("ratio").value === "custom" ? $("cA").value : $("ratio").value;
+    const m = v.split(/[:\/]/).map(Number);
+    return (m.length === 2 && m[0] > 0 && m[1] > 0) ? m : [1, 1];
+  };
+  const f = (n, d = 1) => n.toLocaleString(undefined, { maximumFractionDigits: d });
+  function calc() {
+    $("fW").hidden = st.shape === "round";
+    $("lenL").textContent = st.shape === "round" ? "Diameter" : st.shape === "river" ? "River length" : "Length";
+    $("widL").textContent = st.shape === "river" ? "Average river width" : "Width";
+    $("fC").hidden = $("ratio").value !== "custom";
+    const k = st.unit === "cm" ? 1 / 2.54 : 1;
+    const L = (+$("len").value || 0) * k, W = (+$("wid").value || 0) * k, D = (+$("dep").value || 0) * k;
+    let in3 = st.shape === "round" ? Math.PI * (L / 2) ** 2 * D : L * W * D;
+    in3 *= 1 + (+$("waste").value || 0) / 100;
+    const oz = in3 * 0.554113, ml = in3 * 16.3871;
+    const [a, b] = ratio(), fa = a / (a + b), fb = b / (a + b);
+    const metric = st.unit === "cm";
+    $("tot").innerHTML = metric ? f(ml, 0) + " <small>ml</small>" : f(oz) + " <small>fl oz</small>";
+    $("alt").textContent = metric ? "= " + f(oz) + " US fl oz · " + f(ml / 1000, 2) + " liters" : "= " + f(in3 / 231, 2) + " gallons · " + f(ml / 1000, 2) + " liters";
+    $("pa").textContent = metric ? f(ml * fa, 0) + " ml" : f(oz * fa) + " fl oz";
+    $("pb").textContent = metric ? f(ml * fb, 0) + " ml" : f(oz * fb) + " fl oz";
+    $("ba").style.width = fa * 100 + "%"; $("bb").style.width = fb * 100 + "%";
+    const gal = in3 / 231;
+    $("kit").textContent = gal > 0 ? "Buying a kit? Check whether its size means both parts combined or each part. " + (gal > 1 ? "This is over a gallon, so plan to mix it in a few batches." : "") : "";
+  }
+  for (const el of document.querySelectorAll("#calc input, #calc select")) el.addEventListener("input", calc);
+  calc();
+}
+</script>
+<script type="module" src="assets/hot.js"></script>
+</body>
+</html>

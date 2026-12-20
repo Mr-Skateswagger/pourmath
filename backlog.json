@@ -1,0 +1,14 @@
+[
+  {"slug": "coaster-resin", "title": "Resin calculator for coasters and small molds", "search": "how much resin for coasters", "status": "todo"},
+  {"slug": "tumbler-epoxy", "title": "Epoxy calculator for tumblers", "search": "how much epoxy for a tumbler", "status": "todo"},
+  {"slug": "epoxy-cost", "title": "Epoxy project cost calculator", "search": "epoxy table top cost calculator", "status": "todo"},
+  {"slug": "countertop-epoxy", "title": "Epoxy countertop coverage calculator", "search": "how much epoxy for countertops", "status": "todo"},
+  {"slug": "floor-epoxy", "title": "Garage floor epoxy coverage calculator", "search": "garage floor epoxy coverage per gallon", "status": "todo"},
+  {"slug": "pot-life-temp", "title": "Working time vs room temperature guide", "search": "epoxy pot life temperature", "status": "todo"},
+  {"slug": "pigment-ratio", "title": "Mica powder and pigment amount calculator", "search": "how much mica powder in epoxy", "status": "todo"},
+  {"slug": "mold-volume-water", "title": "Measure any mold's volume with water or rice", "search": "how to measure mold volume for resin", "status": "todo"},
+  {"slug": "batch-splitter", "title": "Big pour batch splitter", "search": "mixing large batches of epoxy", "status": "todo"},
+  {"slug": "sanding-grit", "title": "Resin sanding and polishing grit sequence", "search": "sanding epoxy resin grit sequence", "status": "todo"},
+  {"slug": "cure-troubleshooter", "title": "Sticky or soft epoxy troubleshooter", "search": "epoxy still sticky after 24 hours", "status": "todo"},
+  {"slug": "unit-converter", "title": "Resin unit converter (oz, ml, grams, gallons)", "search": "fl oz to grams epoxy", "status": "todo"}
+]
